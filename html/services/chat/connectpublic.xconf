@@ -1,12 +1,12 @@
 <page>
 	<!-- Public (no login) sales bot chat. Opens a new channel per visit as the shared "anonymous" user;
 	     ChatModule.loadChatChannel and ChatServer keep each visitor to their own channel. -->
-	<property name="channeltype">emesalesbotchat</property>
+	<property name="channeltype">agentonboarding</property>
 
 	<!-- The EME profile (emeprofile id) this bot answers as. Fixed here: a visitor cannot choose another one. -->
 	<property name="channeldatamodule">emeprofile</property>
 	<property name="entityid">AaEd-CVuRnUnrX6wjAB0</property>
-	<property name="defaultscenarioid">eme_chatbot</property>
+	<property name="defaultscenarioid">eme_chatbot_welcome_menu</property>
 
 	<generator name="velocity"/>
 	<permission name="view">
