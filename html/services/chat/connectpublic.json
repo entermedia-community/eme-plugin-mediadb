@@ -1,7 +1,20 @@
+## The salesperson shown in the chat header: the emeprofile whose id is the workspaceuser in the xconf
+#set($salesperson = $mediaarchive.getCachedData("emeprofile", $page.get("workspaceuser")))
+#if($salesperson.primarymedia)
+#set($portrait = $mediaarchive.getAsset($salesperson.primarymedia))
+#end
 {
 	"response": {
 		"status": "ok",
 		"userid": "anonymous"
 	},
 	"channel": #jesc($currentchannel.id)
+	#if($salesperson)
+	,"salesperson": {
+		"name": #jesc($salesperson.name)
+		#if($portrait)
+		,"avatar": #jesc($mediaarchive.asLinkToPreview($portrait, "image200x200"))
+		#end
+	}
+	#end
 }
