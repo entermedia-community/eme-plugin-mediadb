@@ -1,5 +1,6 @@
 ## EME Chatbot Request a Meeting (EmeChatbotRequestMeetingSkill). The submit button runs eme_chatbot_request_meeting_submit
 ## (EmeChatbotSendMeetingRequestSkill) through chat/changescenario.json; each context_<key> field becomes context value <key>.
+## The public sales bot's visitors are not signed in, so its form also asks for their name and email.
 ## context_meetingtimezone is left empty: the chatbot fills an empty hidden ...timezone field with the visitor's UTC offset.
 {
 	"messageplain": "[[Request a Meeting]]: [[Pick a date and time that suits you]]",
@@ -13,6 +14,10 @@
 		{ "type": "hidden", "name": "currentscenario", "value": "eme_chatbot_request_meeting" },
 		{ "type": "hidden", "name": "functionname", "value": "eme_chatbot_request_meeting_submit" },
 		{ "type": "hidden", "name": "context_meetingtimezone", "value": "" },
+#if($channel.get("channeltype") == "agentonboarding")
+		{ "type": "text", "name": "context_meetingname", "label": "[[Name]]", "required": true },
+		{ "type": "email", "name": "context_meetingemail", "label": "[[Email]]", "required": true },
+#end
 		{ "type": "datetime-local", "name": "context_meetingtime", "label": "[[Date and time]]", "required": true },
 		{ "type": "textarea", "name": "context_meetingmessage", "label": "[[Message (optional)]]" }
 	],
