@@ -1,5 +1,9 @@
-## The salesperson shown in the chat header: the emeprofile whose id is the workspaceuser in the xconf
+## The salesperson shown in the chat header: the emeprofile the visitor picked (kept as the channel's dataid), else the one whose id is the workspaceuser in the xconf
+#if($currentchannel.get("dataid"))
+#set($salesperson = $mediaarchive.getCachedData("emeprofile", $currentchannel.get("dataid")))
+#else
 #set($salesperson = $mediaarchive.getCachedData("emeprofile", $page.get("workspaceuser")))
+#end
 #if($salesperson.primarymedia)
 #set($portrait = $mediaarchive.getAsset($salesperson.primarymedia))
 #end
