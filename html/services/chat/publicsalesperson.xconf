@@ -1,0 +1,9 @@
+<page>
+	<!-- Name and picture of a public sales bot's salesperson, for the button on the embedding website. Opens no channel. -->
+	<generator name="velocity"/>
+	<permission name="view">
+		<boolean value="true"/>
+	</permission>
+
+	<path-action name="ChatModule.loadPublicSalesperson" />
+</page>

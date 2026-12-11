@@ -1,0 +1,12 @@
+## ChatModule.loadPublicSalesperson sets $salesperson: the profile asked for with ?profile=
+#if($salesperson.primarymedia)
+#set($portrait = $mediaarchive.getAsset($salesperson.primarymedia))
+#end
+{
+	"salesperson": {
+		"name": #jesc($salesperson.name)
+		#if($portrait)
+		,"avatar": #jesc($mediaarchive.asLinkToPreview($portrait, "image200x200"))
+		#end
+	}
+}

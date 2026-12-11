@@ -3,13 +3,8 @@
 	     ChatModule.loadChatChannel and ChatServer keep each visitor to their own channel. -->
 	<property name="channeltype">agentonboarding</property>
 
-	<!-- The workspace user whose OpenCode folder every visitor chat runs in. Its skills are copied from /site/<workspaceuser>/skills
-	     (webapp/site/eChristopher/skills) into the workspace, and only those skills are usable. A visitor cannot choose it. -->
-	<property name="workspaceuser">eChristopher</property>
-	<!-- The sales emeprofile ids a website may ask for (data-profile on the embed script), comma separated. The chat runs
-	     in the workspace of the profile's owner: give that user /site/<owner>/AGENTS.md and /site/<owner>/skills (without
-	     them it is offered the shared skills). The profile's name and picture show in the chat header. -->
-	<property name="publicprofiles"></property>
+	<!-- Whose workspace the chat runs in comes from the sales profile the embedding site names (profile parameter, see publicprofiles in _site.xconf) -->
+	<!-- publicprofiles, the sales profiles a website may ask for, is in _site.xconf: publicsalesperson.json uses it too -->
 	<!-- Sent to the agent as a system message when a chat starts; the visitor only sees the reply -->
 	<property name="greetingmessage">Greet the visitor and tell them what you can help with.</property>
 	<property name="defaultscenarioid">eme_chatbot_welcome_menu</property>

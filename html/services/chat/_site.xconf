@@ -1,4 +1,8 @@
 <page>
   <property name="channeltype">agentserverchat</property>
   <property name="defaultscenarioid">eme_server_welcome_menu</property>
+  <!-- The sales emeprofile ids a website may ask for (data-profile on the embed script), comma separated. The public chat
+       (connectpublic) runs in the workspace of the profile's owner: give that user /site/<owner>/AGENTS.md and
+       /site/<owner>/skills (without them it is offered the shared skills). The profile's name and picture show in the chat. -->
+  <property name="publicprofiles">eChristopher</property>
 </page>
