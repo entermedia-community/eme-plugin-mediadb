@@ -1,0 +1,6 @@
+<page>
+	<!-- The mailbox shows names and addresses of contacts, so it needs the same right as searching them -->
+	<permission name="view">
+		<userprofile property="api-search-data" equals="true" />
+	</permission>
+</page>
