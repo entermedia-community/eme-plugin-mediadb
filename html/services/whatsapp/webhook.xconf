@@ -1,6 +1,13 @@
 <page>
 
-  <path-action name="WhatsAppModule.handleWebhook" />
+	<path-action name="WhatsAppModule.loadTargetEntity" />
+  
+  <path-action name="ChatModule.loadChatChannel" />
+	<path-action name="AgentModule.loadAgentContext" />
+  <path-action name="WhatsAppModule.saveMessage" />
+	<path-action name="AgentModule.sendWelcomeIfNeeded" />
+
+  <path-action name="PathEventModule.runSharedEvent" runpath="/${catalogid}/events/llm/monitorchats.html" allowduplicates="true"/>
 
   <permission name="view">
     <blank />
