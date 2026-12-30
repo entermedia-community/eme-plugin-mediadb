@@ -4,4 +4,8 @@
 	<permission name="view">
 		  <user/>
 	</permission>
+	<!-- Sent along as canviewsettings: may edit the team members of any project -->
+	<permission name="viewsettings">
+		<userprofile name="viewsettings" value="true"/>
+	</permission>
 </page>

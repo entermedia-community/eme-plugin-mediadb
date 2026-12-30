@@ -3,6 +3,8 @@
 		{
 		    "status":"ok",
 		    "userid":"$user.getId()",
+			#if($canviewsettings)"canviewsettings": true,#end
+
 			"totalhits" : $hits.size(),
 			"searchtype" : "$searcher.getSearchType()",
 			"hitsperpage": $hits.getHitsPerPage(),			

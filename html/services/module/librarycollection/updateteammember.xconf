@@ -1,7 +1,8 @@
 <page>
 	<!-- JSON version of the web team member edit dialog
 	     (community/html/default/project/channel/subscribers/edit/edit.html):
-	     Team Member and roles. Same audience as the web pencil ($canviewsettings). -->
+	     Team Member and roles. Same audience as the web pencil ($canviewsettings);
+	     the project owner can also take members off the team. -->
 	<path-action name="ProjectModule.updateTeamMember" />
 	<generator name="velocity"/>
 	<permission name="view">
