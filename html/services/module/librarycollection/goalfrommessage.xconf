@@ -1,0 +1,8 @@
+<page>
+	<!-- Makes a goal of the chat message messageid; with agenda=true one task per line. Editors only. -->
+	<path-action name="TaskModule.makeMessageGoal"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

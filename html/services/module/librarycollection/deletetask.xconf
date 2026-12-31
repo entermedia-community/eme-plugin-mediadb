@@ -1,0 +1,8 @@
+<page>
+	<!-- Deletes the task taskid. Editors only. -->
+	<path-action name="TaskModule.deleteGoalTask"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

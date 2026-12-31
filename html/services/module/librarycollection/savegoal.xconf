@@ -1,0 +1,8 @@
+<page>
+	<!-- Saves the goal goalid, or a new one: name, details, ticketlevel, projectstatus, deliverydate (yyyy-MM-dd). Editors only. -->
+	<path-action name="TaskModule.saveCollectionGoal"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

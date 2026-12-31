@@ -1,0 +1,8 @@
+<page>
+	<!-- Deletes the goal goalid with its tasks. The chat message stays. Editors only. -->
+	<path-action name="TaskModule.deleteCollectionGoal"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

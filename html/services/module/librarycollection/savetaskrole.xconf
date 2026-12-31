@@ -1,0 +1,8 @@
+<page>
+	<!-- Changes the role collectiverole of roleuserid on the task taskid, or adds it with add=true: roleuserid, name (the note). Editors only. -->
+	<path-action name="TaskModule.saveGoalTaskRole"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

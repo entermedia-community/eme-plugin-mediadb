@@ -1,0 +1,39 @@
+##One projectgoal with its tasks: $goal
+#set( $goaltasks = $mediaarchive.getProjectManager().getTasksForGoal($goal.getId()) )
+#set( $goalmanager = $mediaarchive.getBean("goalManager") )
+{
+	#jsonfields($goal $mediaarchive.getSearcher("projectgoal").getPropertyDetails())
+	#set( $dueday = "" )
+	#set( $dueday = $goalmanager.getDueDay($goal) )
+	, "dueday": "$!dueday"
+	, "tasks": [
+		#foreach( $task in $goaltasks )#if( $foreach.count > 1 ), #end
+		{
+			#jsonpartial($task $mediaarchive.getSearcher("goaltask").getPropertyDetails())
+			#set( $cat = false )
+			#set( $cat = $mediaarchive.getCachedData("projectdepartment",$task.projectdepartment) )
+			#if( $cat )
+			, "projectdepartmentpoints": "$!{cat.goalpoints}"
+			#end
+			, "roles": [
+				#foreach( $taskrole in $goalmanager.getTaskRoles($task) )#if( $foreach.count > 1 ), #end
+				#set( $rolename = $taskrole.get("collectiverole") )
+				#set( $roledata = false )
+				#set( $roledata = $mediaarchive.getCachedData("collectiverole",$taskrole.get("collectiverole")) )
+				#if( $roledata )#set( $rolename = $roledata.getName($context.getLocale()) )#end
+				{
+					"collectiverole": { "id": #jesc($taskrole.get("collectiverole")), "name": #jesc($rolename) },
+					"actioncount": #if( $taskrole.get("actioncount") )$taskrole.get("actioncount")#else 0#end
+					#if( $taskrole.get("name") ), "note": #jesc($context.getText($taskrole.get("name")))#end
+					#if( $taskrole.get("roleuserid") )
+					#set( $roleuser = false )
+					#set( $roleuser = $mediaarchive.getUser($taskrole.get("roleuserid")) )
+					, "roleuserid": { "id": #jesc($taskrole.get("roleuserid")), "name": #if( $roleuser )#jesc($roleuser.getName())#else#jesc($taskrole.get("roleuserid"))#end }
+					#end
+				}
+				#end
+			]
+		}
+		#end
+	]
+}

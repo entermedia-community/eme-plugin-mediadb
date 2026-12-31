@@ -1,0 +1,9 @@
+{
+	"response": {
+		"status": #if($error)"error", "error": #jesc($error)#else"ok"#end
+
+	}
+	#if(!$error && $goal)
+	, "goal": $pages.include("./goal.json",$context)
+	#end
+}

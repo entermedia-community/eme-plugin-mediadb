@@ -1,0 +1,8 @@
+<page>
+	<!-- The goals of a project, open or with completed=true the completed ones, by page. People in the project only. -->
+	<path-action name="TaskModule.listCollectionGoals"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

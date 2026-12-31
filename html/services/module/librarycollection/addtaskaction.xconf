@@ -1,0 +1,8 @@
+<page>
+	<!-- Counts one action for roleuserid in the role collectiverole on the task taskid. Editors only. -->
+	<path-action name="TaskModule.addGoalTaskAction"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

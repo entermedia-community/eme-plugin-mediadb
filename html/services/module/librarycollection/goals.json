@@ -1,0 +1,29 @@
+#macro(goaloptions $list)
+[
+	#foreach( $option in $mediaarchive.getList($list) )#if( $foreach.count > 1 ), #end
+	{ "id": #jesc($option.getId()), "name": #jesc($option.getName($context.getLocale())) }
+	#end
+]
+#end
+{
+	"response": {
+		"status": #if($error)"error", "error": #jesc($error)#else"ok",
+		"totalhits": $goals.size(),
+		"page": $goals.getPage(),
+		"pages": $goals.getTotalPages()
+		#end
+
+	}
+	#if(!$error)
+	, "canedit": $canedit,
+	"levels": #goaloptions("ticketlevel"),
+	"goalstatuses": #goaloptions("projectstatus"),
+	"taskstatuses": #goaloptions("taskstatus"),
+	"results": [
+		#foreach( $hit in $goals.getPageOfHits() )#if( $foreach.count > 1 ), #end
+			$context.putPageValue("goal",$hit)
+			$pages.include("./goal.json",$context)
+		#end
+	]
+	#end
+}

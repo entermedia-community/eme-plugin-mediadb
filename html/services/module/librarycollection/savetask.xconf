@@ -1,0 +1,8 @@
+<page>
+	<!-- Saves the task taskid, or a new one of goalid: comment, completedby, taskstatus. Editors only. -->
+	<path-action name="TaskModule.saveGoalTask"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

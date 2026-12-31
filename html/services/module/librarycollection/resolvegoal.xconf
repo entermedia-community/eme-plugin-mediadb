@@ -1,0 +1,8 @@
+<page>
+	<!-- Completes the goal goalid. Editors only. -->
+	<path-action name="TaskModule.resolveCollectionGoal"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>

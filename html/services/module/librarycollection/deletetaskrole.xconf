@@ -1,0 +1,8 @@
+<page>
+	<!-- Takes the role collectiverole of roleuserid off the task taskid. Editors only. -->
+	<path-action name="TaskModule.deleteGoalTaskRole"/>
+	<generator name="velocity"/>
+	<permission name="view">
+		<user/>
+	</permission>
+</page>
